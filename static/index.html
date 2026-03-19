@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Prime | Exclusive Inventory</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Chart.js for impressive analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Advanced Dynamic Background -->
+    <div class="mesh-bg"></div>
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+    <div class="ambient-light light-3"></div>
+
+    <div class="app-layout">
+        <!-- Exclusive Sidebar -->
+        <aside class="sidebar ultra-glass">
+            <div class="brand">
+                <div class="brand-icon"><i class='bx bx-cube-alt'></i></div>
+                <h1 class="brand-text">NEXUS<span>PRIME</span></h1>
+            </div>
+            
+            <nav class="side-nav">
+                <button class="nav-btn active" data-view="dashboard">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                    <div class="active-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="inventory">
+                    <i class='bx bxs-package'></i>
+                    <span>Inventory</span>
+                    <span class="badge" id="navItemCount">0</span>
+                    <div class="active-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="analytics">
+                    <i class='bx bxs-bar-chart-alt-2'></i>
+                    <span>Analytics</span>
+                    <div class="active-indicator"></div>
+                </button>
+                <button class="nav-btn" data-view="settings">
+                    <i class='bx bxs-cog'></i>
+                    <span>Settings</span>
+                    <div class="active-indicator"></div>
+                </button>
+            </nav>
+            
+            <div class="user-card ultra-glass-inner">
+                <div class="avatar-ring">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D1117&color=00F0FF&bold=true" alt="Admin">
+                </div>
+                <div class="user-meta">
+                    <h4>Admin Elite</h4>
+                    <p>System Architect</p>
+                </div>
+                <button class="logout-btn" onclick="showToast('Logged out successfully!', 'success')"><i class='bx bx-log-out'></i></button>
+            </div>
+        </aside>
+
+        <!-- Main Interface -->
+        <main class="main-stage">
+            <!-- Top Navigation -->
+            <header class="topbar ultra-glass">
+                <div class="search-wrapper">
+                    <i class='bx bx-search-alt-2'></i>
+                    <input type="text" id="globalSearch" placeholder="Quantum search...">
+                    <div class="search-shortcut">Ctrl+K</div>
+                </div>
+
+                <div class="top-actions">
+                    <button class="action-icon tooltip-anchor" onclick="showToast('System synchronization complete.', 'info')">
+                        <i class='bx bx-refresh'></i>
+                        <span class="tooltip">Sync Server</span>
+                    </button>
+                    <button class="action-icon tooltip-anchor" onclick="showToast('You have 3 new premium alerts.', 'info')">
+                        <i class='bx bxs-bell-ring'></i>
+                        <div class="pulse-dot"></div>
+                        <span class="tooltip">Notifications</span>
+                    </button>
+                    <button class="btn-glow" onclick="openModal()">
+                        <span class="btn-text">Initialize Asset</span>
+                        <i class='bx bx-plus'></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- View: Dashboard -->
+            <section id="view-dashboard" class="view-panel active">
+                <div class="view-header">
+                    <h2>Command Center</h2>
+                    <p class="subtitle">Real-time telemetry and overview.</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card ultra-glass">
+                        <div class="metric-icon glow-blue"><i class='bx bx-layer'></i></div>
+                        <div class="metric-data">
+                            <h3 id="dashTotalItems">0</h3>
+                            <p>Total Assets</p>
+                        </div>
+                        <div class="trend positive"><i class='bx bx-trending-up'></i> 12%</div>
+                    </div>
+                    <div class="metric-card ultra-glass">
+                        <div class="metric-icon glow-emerald"><i class='bx bx-wallet'></i></div>
+                        <div class="metric-data">
+                            <h3 id="dashTotalValue">$0.00</h3>
+                            <p>Portfolio Value</p>
+                        </div>
+                        <div class="trend positive"><i class='bx bx-trending-up'></i> 8.4%</div>
+                    </div>
+                    <div class="metric-card ultra-glass">
+                        <div class="metric-icon glow-rose"><i class='bx bxs-hot'></i></div>
+                        <div class="metric-data">
+                            <h3 id="dashLowStock">0</h3>
+                            <p>Critical Stock</p>
+                        </div>
+                        <div class="trend negative"><i class='bx bx-trending-down'></i> Action Required</div>
+                    </div>
+                </div>
+
+                <div class="chart-container ultra-glass-panel">
+                    <div class="panel-header">
+                        <h3>Valuation Dynamics</h3>
+                        <button class="icon-button" onclick="loadChart()"><i class='bx bx-revision'></i></button>
+                    </div>
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </section>
+
+            <!-- View: Inventory -->
+            <section id="view-inventory" class="view-panel">
+                <div class="view-header">
+                    <h2>Inventory Matrix</h2>
+                    <div class="filters ultra-glass-inner">
+                        <i class='bx bx-filter'></i>
+                        <select id="catFilter" class="stealth-select">
+                            <option value="All">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="data-table-wrapper ultra-glass-panel">
+                    <table class="nexus-table">
+                        <thead>
+                            <tr>
+                                <th>ID Hash</th>
+                                <th>Asset Nomenclature</th>
+                                <th>Classification</th>
+                                <th>Volume</th>
+                                <th>Valuation</th>
+                                <th>Condition</th>
+                                <th class="text-right">Directives</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryBody">
+                            <!-- Injected by script -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- View: Analytics -->
+            <section id="view-analytics" class="view-panel">
+                <div class="view-header">
+                    <h2>Advanced Analytics</h2>
+                    <p class="subtitle">Deep dive into category distributions.</p>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-container ultra-glass-panel">
+                        <h3>Asset Distribution</h3>
+                        <div style="height: 300px; display:flex; justify-content:center;">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container ultra-glass-panel">
+                        <h3>Stock Volume Metrics</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Settings -->
+            <section id="view-settings" class="view-panel">
+                <div class="view-header">
+                    <h2>System Parameters</h2>
+                </div>
+                <div class="settings-grid">
+                    <div class="ultra-glass-panel setting-card">
+                        <div class="setting-info">
+                            <h3>Hyper-Drive Mode</h3>
+                            <p>Enable maximum performance optimizations.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="showToast('Hyper-Drive toggled!', 'success')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="ultra-glass-panel setting-card">
+                        <div class="setting-info">
+                            <h3>Quantum Encryption</h3>
+                            <p>End-to-end data ciphering.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked onchange="showToast('Encryption protocol updated', 'info')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="ultra-glass-panel setting-card">
+                        <div class="setting-info">
+                            <h3>Auto-Replication</h3>
+                            <p>Automatically backup inventory matrix daily.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" onchange="showToast('Backup parameters saved', 'info')">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Exclusive Form Modal -->
+    <div class="modal-backdrop" id="superModal">
+        <div class="modal-window ultra-glass">
+            <div class="modal-header">
+                <h3 id="modalTitleText">Accession Protocol</h3>
+                <button class="icon-button close-modal" onclick="closeModal()"><i class='bx bx-x'></i></button>
+            </div>
+            <form id="superForm">
+                <input type="hidden" id="f_id">
+                
+                <div class="input-group">
+                    <label>Asset Nomenclature (Name)</label>
+                    <div class="input-wrapper">
+                        <i class='bx bx-text'></i>
+                        <input type="text" id="f_name" required placeholder="e.g. Quantum Processor">
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Classification</label>
+                        <div class="input-wrapper">
+                            <i class='bx bx-category'></i>
+                            <select id="f_cat">
+                                <option>Electronics</option>
+                                <option>Furniture</option>
+                                <option>Accessories</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Volume (Qty)</label>
+                        <div class="input-wrapper">
+                            <i class='bx bx-box'></i>
+                            <input type="number" id="f_qty" required min="0" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Valuation (Price $)</label>
+                    <div class="input-wrapper">
+                        <i class='bx bx-dollar'></i>
+                        <input type="number" id="f_price" required step="0.01" min="0" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" onclick="closeModal()">Abort</button>
+                    <button type="submit" class="btn-glow">
+                        <span class="btn-text">Execute</span>
+                        <i class='bx bx-check'></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
